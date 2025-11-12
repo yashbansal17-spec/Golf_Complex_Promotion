@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: white;
+            overflow-x: hidden;
+        }
+        html, body{
+            height: 100%;
+            width: 100%;
+        }
+        #nav{
+            height: 80px;
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            align-items:center;
+            padding: 0 0 0 0;
+            gap: 5px ;
+            position: fixed;
+            z-index: 99;
+        }
+        #nav img{
+            height: 35px;
+            border-radius: 100%;
+        }
+
+            #nav h4{
+                text-transform: uppercase;
+            font-size: 7px; 
+            }
+        
+
+        
+        @media screen and (min-width:720px) {
+            #nav h4{
+                font-size: 10px ;
+                gap: 20px;
+            }
+        }
+        video{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            overflow: hidden;
+            position: fixed;
+            z-index: -1;
+
+        }
+        #main{
+            position: relative;
+        
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+        #page1{
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+        #page1 h1{
+            font-size: 100px;
+            font-weight: 300;
+            position: relative;
+        }
+        #page1 h1::before{
+            content: "EAT. DRINK. PLAY.";
+            position: absolute;
+            color: black;
+            top:-4px;
+            left:-4px;
+            -webkit-text-stroke: 2px #b4ec19;
+            z-index: -1;
+        }
+        #page1 #arrow{
+            height: 160px;
+            width: 160px;
+            background-color: transparent;
+            border: 2px solid #b4ec19;
+            display: flex;
+            left: 1%;
+            bottom: 1%;
+            position: absolute;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: all ease 0.5s;
+        }
+        #page1 #arrow img{
+            font-size: 50px;
+            justify-content: center;
+            font-weight: 100;
+        }
+        #page1 #arrow:hover{
+            scale: 0.4;
+            background-color: #b4ec19;
+        }
+        #page1 h2{
+            font-size: 35px;
+            font-weight: 150;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+        #page2{
+            min-height: 100vh;
+            width: 100%;
+
+        }
+        #scroller{
+            white-space: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            position: relative;
+            z-index: 10;
+        }
+        #scroller h4:hover{
+            color: #afe714;
+        }
+        #scroller::-webkit-scrollbar{
+            display: none;
+        }
+        #scroller h4{
+            display: inline-block;
+            font-size: 120px;
+            font-weight: 500;
+            transition: all linear 0.5s;
+            margin-right: 10px;
+            color: transparent;
+            -webkit-text-stroke: 2px #b4ec19;
+        }
+        #scrollerin{
+            display: inline-block;
+            white-space: nowrap;
+            animation-name: scroll;
+            animation-duration: 40s;
+            animation-iteration-count: infinite;
+            animation-timing-function: linear;
+        }
+        @keyframes scroll{
+            from{
+                transform: translateX(0);
+            }
+            to{
+                transform: translateX(-100%);
+            }
+        }
+        #aboutus{
+            height: 50vh;
+            width: 100%;
+            padding: 0 9px;
+            justify-content: space-around;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        #aboutus img{
+            height: 140px;
+            width: 120px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-top: 45px;
+        }
+        #aboutusin{
+            text-align: center;
+            width: 50%;
+        }
+        #aboutusin h3{
+            font-size: large;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        #aboutusin p{
+            line-height: 16px;
+            font-size: 8px;
+            font-size: x-small;
+        }
+        #cardscontainer{
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            gap: 20px;
+        }
+        .card{
+            height: 40%;
+            width: 30%;
+            border-radius: 20px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            transition: all ease 0.5s;
+        }
+        #card1{
+            background-image: url(./adventuregolf.png);
+        }
+        #card2{
+            background-image: url(./golflessons.png);
+        }
+        #card3{
+            background-image: url(./coffeeshop.png);
+        }
+        .overlay{
+            height: 100%;
+            width: 100%;
+            background-color: #b4ec19;
+            padding-top: 160px;
+            padding: 20px;
+           opacity: 0;
+           transition: all ease 0.5s;
+        }
+        @media screen and (max-width: 720px){
+            .overlay h4{
+                text-align: center;
+                font-size: 8px;
+            }
+        }
+        .overlay h4{
+            color: black;
+            font-size: 8px;
+            text-align: center;
+            justify-content: center;
+            text-transform: uppercase;
+            white-space: nowrap;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        .overlay p{
+            color: #000;
+            font-size: 9px;
+            line-height: 9px;
+        }
+        .card:hover .overlay{
+            opacity: 1;
+        }
+        .card:hover{
+            transform: rotate3d(-1,1,0,17deg);
+        }
+        #greendiv{
+            height: 30vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #a4d719;
+            background: linear-gradient(to left bottom,#baf616, green);
+
+        }
+        #greendiv h4{
+            width: 50%;
+            font-size: 23px;
+            text-transform:uppercase ;
+            line-height: 35px;
+            text-align: center;
+            color: #000;
+        }
+        #greendiv img{
+            height: 100%;
+            width: 30%;
+            rotate: 180deg;
+            object-fit: cover;
+            opacity: 0.1;
+        }
+        #page3{
+            height: 100vh;
+            width: 100%;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #page3 p{
+            font-size: small;
+            font-weight: 600;
+            width: 70%;
+            line-height: 40px;
+            text-align: center;     
+           }
+           #page3 img{
+            position: absolute;
+            height: 40px;
+            color: #b4ec19;
+           }
+           @media  screen and (max-width:720px) {
+            #page3 #comma1{
+            left: 15%;
+            top: 67%;
+            }
+            #page3 #comma2{
+            right: 15%;
+            height: 25px;
+            bottom: 20%;
+           }
+           }
+           @media  screen and (min-width:720px) {
+            #page3 #comma1{
+            left: 15%;
+            top: 69%;
+            }
+            #page3 #comma2{
+            right: 15%;
+            height: 25px;
+            bottom: 23%;
+           }
+           }
+           #page4{
+            height: 30vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            position: relative;
+           }
+           .elem1{
+            height: 60%;
+            width: 26%;
+            overflow: hidden;
+            border-radius: 20px;
+            position: relative;
+           }
+           .elem1 img{
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: all ease 0.5s;
+            scale: 1.1;
+           }
+           .elem1:hover h2{
+            color: #fff;
+            background-color: transparent;
+           }
+           .elem1:hover img{
+           scale: 1;
+           }
+           .elem1 h2{
+            height: 100%;
+            width: 100%;
+            background-color: #b4ec19;
+            align-items: center;
+            color: #000;
+            display: flex;
+            transition: all ease 0.5s;
+            justify-content: center;
+            font-size: small;
+            text-align: center;
+            font-weight: 700;
+            position: absolute;
+            z-index: 10;
+           }
+           @media screen and (min-width:120px) {
+            #page4 h1{
+                width: 100%;
+            font-size: 80px;
+            position: absolute;
+            text-align: center;
+            top: -2%;
+            font-weight: 800;
+            color: #000;
+            -webkit-text-stroke: 2px white;
+           }
+           }
+            @media screen and (max-width:720px) {
+            #page4 h1{
+                width: 100%;
+            font-size: 50px;
+            position: absolute;
+            text-align: center;
+            top: -2%;
+            font-weight: 800;
+            color: #000;
+            -webkit-text-stroke: 2px white;
+           }
+           }
+           #footer{
+            height: 30vh;
+            width: 100%;
+            background: linear-gradient(to left bottom, green, #b4ec19);
+            display: flex;
+            gap: 15px;
+            justify-content: space-around;
+           }
+           .club{
+            border-radius: 100%;
+            margin-top: 20px;
+            height: 60px;
+            margin-left: 18px;
+           }
+           .port{
+            height: 25px;
+            border-radius: 100%;
+           }
+           #contacts{
+            justify-content: space-around;
+            display: flex;
+            gap: 50px;
+           }
+           #onehalf{
+             margin-top: 30px;
+             line-height: 20px;
+             font-size: 12px;
+           }
+           #sechalf{
+             margin-top: 30px;
+             line-height: 20px;
+             font-size: 12px;
+           }
+           #onehalf h3{
+            color: #000;
+           }
+           #sechalf h3{
+            color: #000;
+           }
+    </style>
+</head>
+<body>
+    <div id="nav">
+        <img src="./clubnine.png" alt="Logo">
+        <h4>TopTracer Range</h4>
+        <h4>Golf Lessons</h4>
+        <h4>Adventure Golf</h4>
+        <h4>Coffee Shop</h4>
+        <h4>Leagues</h4>
+    </div>
+    <video autoplay loop muted src="./golfhauzkhas.mp4"></video>
+    <div id="main">
+        <div id="page1">
+            <h1>EAT. DRINK. PLAY.</h1>
+            <h2>WELCOME TO CLUB NINE!</h2>
+            <div id="arrow">
+                <i class="c:\Users\hp\Downloads\arrow-down-line.png"></i>
+                <img src="./arrow-down-line.png">
+            </div>
+        </div>
+        <div id="page2">
+            <div id="scroller">
+                <div id="scrollerin">
+                            <h4>TopTracer Range</h4>
+        <h4>Golf Lessons</h4>
+        <h4>Adventure Golf</h4>
+        <h4>Coffee Shop</h4>
+        <h4>Leagues</h4>
+                </div>
+                <div id="scrollerin">
+                            <h4>TopTracer Range</h4>
+        <h4>Golf Lessons</h4>
+        <h4>Adventure Golf</h4>
+        <h4>Coffee Shop</h4>
+        <h4>Leagues</h4>
+                </div>
+            </div>
+            <div id="aboutus">
+                <img src="./golf2.jpeg" alt="playing golf">
+                <div id="aboutusin">
+                    <h3>ABOUT US</h3>
+                    <p>This DDA-run complex features a Golf Driving Range with multiple practice bays, as well as an area for chipping and putting. The facility provides an accessible space for both beginners and experienced players</p>
+                </div>
+                <img src="./golf1.png" alt="playing golf">
+            </div>
+            <br>
+            <br>
+            <div id="cardscontainer">
+                <div class="card" id="card1">
+                    <div class="overlay">
+                        <h4>Adventure Golf</h4>
+                        <p>Adventure Golf is an enhanced, highly immersive evolution of traditional miniature golf, prioritizing a rich, themed experience over simple obstacles.</p>
+                    </div>
+                </div>
+                <div class="card" id="card2">
+                    <div class="overlay">
+                        <h4>Golf Lessons</h4>
+                        <p>A golf lesson is a focused training session typically conducted by a certified PGA Professional or an experienced coach, aimed at improving a golfer's techniquea and strategy</p>
+                    </div>
+                </div>
+                <div class="card" id="card3">
+                    <div class="overlay">
+                        <h4>Coffee Shop</h4>
+                        <p>A golf course coffee shop, often integrated into the clubhouse or a separate pavilion overlooking the greens, serves as a crucial social and refueling hub for players.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="greendiv">
+                <img src="./greendotss.jpg">
+                <h4>SIGN UP TO BE A PART OF CLUB NINE</h4>
+                <img src="./greendotss.jpg">
+
+            </div>
+        </div>
+        <div id="page3">
+            <img id="comma1" src="./comma-removebg-preview.png">
+            <p>Golf provides a great form of moderate exercise, particularly when players choose to walk the course. A typical 18-hole round involves walking between five to seven kilometers, contributing significantly to daily fitness goals and cardiovascular health</p>
+            <img id="comma2" src="./comma22-removebg-preview.png">
+        </div>
+        <br>
+        <div id="page4">
+            <h1>WHAT ARE YOU WAITIN' FOR?</h1>
+            <div class="elem1">
+                <h2>TOPTRACER RANGE</h2>
+                <img src="./tracer.jpg" alt="TOPTRACER RANGE">
+            </div>
+            <div class="elem1">
+                <h2>GOLF LESSONS</h2>
+                <img src="./glessonnnn.jpg" alt="GOLF LESSONS">
+            </div>
+            <div class="elem1">
+                <h2>LEAGUES</h2>
+                <img src="./glesson.jpg" alt="LEAGUES">
+            </div>
+        </div>
+        <div id="footer">
+            <div id="logo">
+                <img class="club" src="./clubnine.png">
+                <div id="contacts">
+                <a href="https://www.instagram.com/yashhhh.__10?igsh=MzV1cmN5ZDhuZnU2"><img class="port" src="./ig.jpg"></a>   
+                <a href="tel:8279808462"><img class="port" src="./call.jpg"></a>
+                </div>
+            </div>
+            <div id="onehalf">
+                <h3>TOPTRACER RANGE</h3>
+                <h3>GOLF LESSONS</h3>
+                <h3>ADVENTURE GOLF</h3>
+            </div>
+            <div id="sechalf">
+                <h3>COFFEE SHOP</h3>
+                <h3>LEAGUES</h3>
+                <h3>CONTACT US</h3>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

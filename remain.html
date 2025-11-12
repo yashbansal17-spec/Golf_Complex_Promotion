@@ -1,0 +1,28 @@
+var crsr = document.querySelector("#cursor")
+var blur = document.querySelector("#curblur")
+document.addEventListener("mousemove", function(dets){
+ crsrblur.style.left = dets.x+"px"
+ crsrblur.style.top = dets.y+"px"
+ blur.style.left = dets.x - 150 + "px"
+ blur.style.top = dets.y - 150 + "px" 
+})
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+
+
+    <div id="page4">
+            <div id="div1">
+                <h2>TOPTRACER</h2>
+                <img src="./tracer.jpg" alt="TRACER RANGE">
+            </div>
+            <div id="div2">
+                <h2>GOLF LESSONS</h2>
+                <img src="./glessonnnn.jpg" alt="GOLF LESSONS">
+            </div>
+            <div id="div3">
+                <h2>LEAGUES</h2>
+                <img src="./glesson.jpg" alt="LEAGUES">
+            </div>
+        </div>
